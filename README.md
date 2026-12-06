@@ -15,8 +15,8 @@ Jalankan dari root repo, perintahnya sama di Windows, macOS, dan Linux:
     java Build.java test      # kompilasi dan jalankan semua tes
     java Build.java run       # jalankan aplikasi terminal
 
-Catatan: `keys()` pada `MyHashMap` tidak dijamin berurutan. Untuk urutan
-menaik pakai `AvlMap`.
+Catatan: `keys()` pada `MyHashMap` tidak dijamin berurutan dan urutannya bisa
+berubah setelah tabel membesar. Untuk urutan menaik pakai `AvlMap`.
 
 ## Tugas
 

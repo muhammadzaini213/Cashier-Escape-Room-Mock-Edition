@@ -93,7 +93,10 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
         return size;
     }
 
-    /** Urutan kunci tidak dijamin (bergantung pada hash dan ukuran tabel). */
+    /**
+     * Urutan kunci TIDAK dijamin: bergantung pada hash dan ukuran tabel, dan
+     * bisa berubah setelah resize. Pakai AvlMap bila butuh urutan menaik.
+     */
     @Override
     public List<K> keys() {
         List<K> out = new ArrayList<>();
