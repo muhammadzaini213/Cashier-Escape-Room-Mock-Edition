@@ -2,8 +2,9 @@ package toko;
 
 import toko.ds.AvlMap;
 import toko.ds.MyMap;
-import toko.ds.MyStack;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.NoSuchElementException;
 
 /** Keranjang belanja dengan undo. Baris keranjang terurut menurut SKU. */
@@ -12,7 +13,7 @@ public class Cart {
 
     private final Catalog catalog;
     private final MyMap<String, Integer> lines = new AvlMap<>();
-    private final MyStack<Op> history = new MyStack<>();
+    private final Deque<Op> history = new ArrayDeque<>();
     private int discountPercent;
 
     public Cart(Catalog catalog) {
@@ -30,7 +31,7 @@ public class Cart {
     public void remove(String sku) {
         Integer q = lines.remove(sku);
         if (q == null) throw new NoSuchElementException("tidak ada di keranjang: " + sku);
-        history.push(new Op(sku, -1));
+        history.push(new Op(sku, -q));
     }
 
     /** Membatalkan operasi terakhir; false jika tidak ada riwayat. */
