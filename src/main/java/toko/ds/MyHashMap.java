@@ -74,6 +74,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
             if (n.key.equals(key)) {
                 if (prev == null) table[i] = n.next;
                 else prev.next = n.next;
+                size--;
                 return n.value;
             }
         }
