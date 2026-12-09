@@ -61,6 +61,6 @@ public class Cart {
 
     public long total() {
         long sub = subtotal();
-        return sub - sub / 100 * discountPercent;
+        return (long) (sub * (1 - discountPercent / 100.0));
     }
 }
