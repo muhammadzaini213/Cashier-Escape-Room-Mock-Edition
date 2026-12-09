@@ -16,5 +16,6 @@ public interface MyMap<K, V> {
 
     int size();
 
+    /** Daftar kunci. Urutan bergantung pada implementasi (lihat MyHashMap dan AvlMap). */
     List<K> keys();
 }
