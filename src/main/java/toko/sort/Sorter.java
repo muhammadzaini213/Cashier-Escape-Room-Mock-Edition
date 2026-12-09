@@ -45,7 +45,7 @@ public final class Sorter {
         }
         swap(a, i, hi);
         quick(a, lo, i - 1, c);
-        quick(a, i + 1, hi - 1, c);
+        quick(a, i + 1, hi, c);
     }
 
     /** Legacy: dipertahankan untuk kompatibilitas. */
