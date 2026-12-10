@@ -9,7 +9,9 @@ public final class Money {
         long n = Math.abs(rupiah);
         StringBuilder sb = new StringBuilder();
         while (n >= 1000) {
-            sb.insert(0, "." + (n % 1000));
+            long group = n % 1000;
+            String padded = (group < 10 ? "00" : group < 100 ? "0" : "") + group;
+            sb.insert(0, "." + padded);
             n /= 1000;
         }
         sb.insert(0, n);
