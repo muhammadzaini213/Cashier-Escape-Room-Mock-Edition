@@ -23,4 +23,12 @@ public class CartTest {
         cart.undo();
         assertEquals(0L, cart.subtotal());
     }
+
+    public static void testUndoHapusMengembalikanSeluruhQty() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 3);
+        cart.remove("A1");
+        cart.undo();
+        assertEquals(3, cart.lines().get("A1"));
+    }
 }
